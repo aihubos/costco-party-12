@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코스트코 12인 파티 뷔페 장보기 | AI빌더스랩 송년의 밤</title>
+<meta name="description" content="AI빌더스랩 1&2기 공유회 & 송년의 밤(2026-12-19) 12명 기준 코스트코 파티음식 뷔페 메뉴, 사진, 금액, 장보기 체크리스트">
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2333;--muted:#6b7280;--brand:#e31837;--brand2:#005dab;--line:#e6e8ef;--ok:#0f9d58;--shadow:0 6px 20px rgba(20,30,60,.07)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  header.hero{background:linear-gradient(135deg,#0b2a5b 0%,#005dab 55%,#1f7fd1 100%);color:#fff;padding:28px 0 70px}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:999px;font-size:13px}
+  h1{font-size:26px;margin:12px 0 6px;letter-spacing:-.02em}
+  .hero p{margin:0;opacity:.92;font-size:15px}
+  .summary{margin-top:-50px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .stat{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .stat .k{font-size:13px;color:var(--muted)}
+  .stat .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .stat .s{font-size:12px;color:var(--muted)}
+  .stat.main .v{color:var(--brand)}
+  .cats{margin-top:12px;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .cats h2{font-size:15px;margin:0 0 10px}
+  .catrow{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+  .bar{background:#eef0f6;border-radius:999px;height:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brand2);border-radius:999px;transition:width .25s}
+  .catrow .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .toolbar{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.92);backdrop-filter:blur(8px);padding:12px 0;margin-top:18px;border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+  .live{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;flex-wrap:wrap}
+  .live b{font-variant-numeric:tabular-nums}
+  .live button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+  section{margin-top:22px}
+  section > h2{font-size:19px;margin:0 0 4px}
+  section > .desc{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;transition:opacity .2s,border-color .2s}
+  .card.off{opacity:.5}
+  .card.done{border-color:var(--ok)}
+  .thumb{position:relative;background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:contain}
+  .zone{position:absolute;left:10px;top:10px;background:rgba(11,42,91,.85);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px}
+  .opt{position:absolute;right:10px;top:10px;background:#f59e0b;color:#fff;font-size:12px;padding:3px 8px;border-radius:999px}
+  .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .name{font-weight:700;font-size:16px;letter-spacing:-.01em}
+  .meta{font-size:13px;color:var(--muted)}
+  .tip{font-size:13.5px;background:#f3f6fc;border-radius:10px;padding:8px 10px}
+  .price{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+  .price .u{font-size:14px;color:var(--muted)}
+  .price .t{font-size:18px;font-weight:800}
+  .ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;user-select:none}
+  .check input{width:22px;height:22px;accent-color:var(--ok)}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .qty button{width:36px;height:36px;border:0;background:#f3f4f8;font-size:20px;cursor:pointer}
+  .qty span{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .src{font-size:11.5px;color:#9aa1b1}
+  .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .panel{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 8px;font-size:16px}
+  .panel ul{margin:0;padding-left:18px;font-size:14.5px}
+  .panel li{margin:5px 0}
+  .panel label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14.5px;cursor:pointer}
+  .panel label input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:0 0 auto}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px;box-shadow:var(--shadow)}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f0f3fa;font-size:13px}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tablewrap{overflow-x:auto}
+  footer{margin:30px 0 40px;color:var(--muted);font-size:13px}
+  .note{background:#fff8e6;border:1px solid #f6e0a6;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.setup{grid-template-columns:1fr}}
+  @media (max-width:560px){
+    h1{font-size:22px}
+    .summary{grid-template-columns:1fr 1fr}
+    .summary .stat:first-child{grid-column:1 / -1}
+    .stat .v{font-size:22px}
+    .grid{grid-template-columns:1fr}
+    .card{flex-direction:row}
+    .thumb{width:128px;flex:0 0 128px;aspect-ratio:auto;min-height:128px}
+    .zone{left:6px;top:6px;font-size:11px}
+    .body{padding:10px 12px}
+    .catrow{grid-template-columns:110px 1fr 90px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">🛒 코스트코 파티음식 · 12명 기준 · 사무실 뷔페식</span>
+    <h1>AI빌더스랩 1&amp;2기 공유회 &amp; 송년의 밤<br>코스트코 장보기 리스트</h1>
+    <p>2026년 12월 19일(토) · 동탄 사무실 · 조리 없이 바로 차리는 뷔페 구성</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="summary">
+    <div class="stat main"><div class="k">12명 총 예상 금액</div><div class="v" id="sumTotal">-</div><div class="s" id="sumNote">추천 구성 기준 (소모품 제외)</div></div>
+    <div class="stat"><div class="k">1인당 예상 금액</div><div class="v" id="sumEach">-</div><div class="s">총액 ÷ 12명</div></div>
+    <div class="stat"><div class="k">담을 품목</div><div class="v" id="sumCount">-</div><div class="s" id="sumDone">카트에 담음 0개</div></div>
+  </div>
+
+  <div class="cats">
+    <h2>카테고리별 예산</h2>
+    <div id="catSummary"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="live">
+      <div>현재 선택: <b id="liveTotal">-</b> · 1인당 <b id="liveEach">-</b></div>
+      <div><button id="resetBtn" type="button">추천 구성으로 되돌리기</button></div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <h2>메뉴 카드 &amp; 장보기 체크리스트</h2>
+    <p class="desc">담을 품목은 '담기'로 켜고 끄고, 수량(−/+)을 바꾸면 총액과 1인당 금액이 바로 다시 계산돼요. 카트에 넣은 품목은 '카트에 담음'으로 표시하세요. 체크와 수량은 이 휴대폰·브라우저에 자동 저장됩니다.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>추천 구성 한눈에 보기</h2>
+    <div class="tablewrap">
+      <table id="recTable">
+        <thead><tr><th>카테고리</th><th>상품명</th><th class="n">수량</th><th class="n">단가</th><th class="n">소계</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>사무실 뷔페 세팅 체크리스트</h2>
+    <p class="desc">테이블 한쪽을 뷔페 존으로 빼고, 접시를 들고 돌면서 덜어 먹는 동선으로 잡으면 네트워킹하기 좋아요.</p>
+    <div class="setup">
+      <div class="panel">
+        <h3>🍽️ 테이블 배치 팁</h3>
+        <ul>
+          <li><b>뷔페 존</b>: 긴 테이블 하나에 한 방향으로 동선을 잡아요. 접시 → 메인(초밥·하이롤러·연어) → 샐러드 → 치즈·살라미 → 빵 → 과일 순서.</li>
+          <li><b>음료 존</b>은 음식과 분리해 끝쪽에 두고, 와인·탄산수·컵을 함께 둬요.</li>
+          <li>초밥·훈제연어·샐러드는 <b>냉장 보관</b>했다가 시작 직전에 꺼내요.</li>
+          <li>하이롤러·크루아상은 먹기 좋은 크기로 미리 잘라 두면 집기 편해요.</li>
+          <li>음식마다 <b>전용 집게</b>를 두고, 뷔페 테이블 앞쪽은 사람이 몰리지 않게 비워 둬요.</li>
+          <li>대화용 테이블은 뷔페 테이블과 떨어뜨려 서서 먹는 자리와 앉는 자리를 나눠요.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>✅ 준비물 (사무실에 있는지 먼저 확인)</h3>
+        <div id="supplyChecks"></div>
+        <p class="src" style="margin:8px 0 0">코스트코 구매 품목인 종이접시(중형 120매, 16,990원)는 위 메뉴 카드의 '선택' 항목에 있어요. 담기로 켜면 총액에 더해집니다.</p>
+      </div>
+    </div>
+    <div class="note">💡 <b>예산 감각</b>: 추천 구성은 음식 + 와인·음료 기준 12명 총 <span id="noteTotal"></span>, 1인당 <span id="noteEach"></span>으로 기존 참가비 1인 2만 원 안에 들어와요.</div>
+  </section>
+
+  <footer>
+    <p><b>가격 안내</b>: 표시 금액은 코스트코 코리아 온라인몰(costco.co.kr) 및 코스트코 매장가 기록(코스트베스트·코코홀릭, 2026년 12월 기사)을 2026년 12월 18일(KST)에 확인한 가격입니다.
+    하이롤러처럼 무게로 가격이 매겨지는 상품은 팩 무게에 따라 금액이 달라질 수 있고, 할인가(샤인머스캣·디아블로 와인 등)는 행사 기간이 끝나면 정상가로 돌아갑니다.
+    <b>매장·시점에 따라 가격과 재고가 달라질 수 있으니</b> 방문 전 코스트코 앱이나 매장에서 한 번 더 확인해 주세요.</p>
+    <p>상품 사진은 코스트코 코리아 온라인몰 및 코스트코 상품 정보 사이트의 제품 이미지입니다.</p>
+  </footer>
+</main>
+
+<script>
+const CATS = [
+  {id:"main", name:"메인·델리", color:"#005dab"},
+  {id:"wine", name:"와인 안주", color:"#8b1e3f"},
+  {id:"sweet", name:"베이커리·과일", color:"#e07a1f"},
+  {id:"drink", name:"와인·음료", color:"#6d28d9"},
+  {id:"supply", name:"소모품(선택)", color:"#6b7280"}
+];
+const ITEMS = [
+  {id:"highroller", cat:"main", name:"BLT 하이롤러", zone:"델리", qty:2, price:21990, img:"./images/highroller.jpg",
+   tip:"또띠아에 베이컨·채소가 말린 롤. 뚜껑만 열어 썰어 담으면 끝, 식어도 맛있어요. 무게로 가격을 매겨(1.0kg 이하) 팩마다 금액이 조금씩 달라질 수 있어요.", src:"매장가 기록 21,990원 (1.0kg 이하 기준)"},
+  {id:"sushi32", cat:"main", name:"초밥세트 32P", zone:"초밥·수산", qty:1, price:31990, img:"./images/sushi32.jpg",
+   tip:"32피스라 12명이 2~3개씩 나눠 먹기 좋아요. 조리 필요 없음. 더 푸짐하게 하려면 프리미엄 스시콤보 52P(49,990원)로 바꿔도 돼요.", src:"2026-12-15 기사 기준 31,990원"},
+  {id:"salmon", cat:"main", name:"동원산업 훈제연어 슬라이스 270g x 2", zone:"냉장(수산)", qty:1, price:26990, img:"./images/smoked-salmon.jpg",
+   tip:"냉동 제품이라 전날 냉장실에서 해동해 두세요. 크래커·브리와 함께 올리면 와인 안주로도 좋아요.", src:"코스트코 온라인몰 26,990원"},
+  {id:"cobb", cat:"main", name:"콥샐러드", zone:"델리(샐러드)", qty:1, price:17990, img:"./images/cobb-salad.jpg",
+   tip:"닭가슴살·달걀·아보카도가 들어간 든든한 샐러드. 뷔페 중간에 두면 느끼함을 잡아 줘요.", src:"매장가 기록 17,990원 (kg당 단가일 수 있음)"},
+  {id:"brie", cat:"wine", name:"커클랜드 시그니춰 프렌치 브리 600g", zone:"냉장(치즈)", qty:1, price:23490, img:"./images/brie.jpg",
+   tip:"동그란 브리 한 덩이를 잘라 크래커와 함께. 와인 안주의 중심이 돼요.", src:"매장가 기록 23,490원"},
+  {id:"salami", cat:"wine", name:"다니엘 제노아 살라미 454g", zone:"냉장(가공육)", qty:1, price:13990, img:"./images/salami.jpg",
+   tip:"짭짤한 살라미는 브리·크래커와 함께 샤퀴테리 플레이트로 담아내면 근사해요.", src:"매장가 기록 13,990원"},
+  {id:"cracker", cat:"wine", name:"스나픽 트러플 하몽 크래커 1.16kg", zone:"과자·스낵", qty:1, price:13690, img:"./images/truffle-cracker.jpg",
+   tip:"29g x 40봉 개별 포장이라 덜어 담기 편하고 남으면 나눠 가기 좋아요. 치즈·살라미 곁들임.", src:"코스트코 온라인몰 13,690원"},
+  {id:"croissant", cat:"sweet", name:"미니 버터 크라상 20CT", zone:"베이커리", qty:1, price:7990, img:"./images/mini-croissant.jpg",
+   tip:"20개 한 팩. 한입에 먹기 좋은 크기라 샐러드와 함께 탄수화물을 채워 줘요.", src:"매장가 기록 7,990원"},
+  {id:"muscat", cat:"sweet", name:"샤인머스캣 청포도 2kg", zone:"과일", qty:1, price:8990, img:"./images/shine-muscat.jpg",
+   tip:"씻어서 송이째 담으면 끝. 12월 27일까지 2,000원 할인(정상가 10,990원).", src:"매장 할인가 8,990원 (~12/27)"},
+  {id:"strawberry", cat:"sweet", name:"딸기 500g x 2팩", zone:"과일", qty:1, price:20790, img:"./images/strawberry.jpg",
+   tip:"설향 딸기 1kg. 연말 분위기를 내는 디저트 겸 과일. 씻어서 꼭지만 따면 바로 낼 수 있어요.", src:"코스트코 온라인몰 20,790원"},
+  {id:"cabernet", cat:"drink", name:"까시제로 델 디아블로 까베르네 쇼비뇽 750ml", zone:"주류", qty:1, price:8990, img:"./images/diablo-cabernet.jpg",
+   tip:"가성비 좋은 레드. 살라미·치즈와 잘 어울려요. 2027-01-06까지 할인가.", src:"매장 할인가 8,990원"},
+  {id:"chardonnay", cat:"drink", name:"까시제로 델 디아블로 샤도네이 750ml", zone:"주류", qty:1, price:8990, img:"./images/diablo-chardonnay.jpg",
+   tip:"화이트. 훈제연어·초밥·샐러드와 잘 어울려요. 2027-01-06까지 할인가.", src:"매장 할인가 8,990원"},
+  {id:"prosecco", cat:"drink", name:"커클랜드 시그니춰 프로세코 750ml", zone:"주류", qty:1, price:9990, img:"./images/ks-prosecco.jpg",
+   tip:"스파클링 와인이라 송년 건배용으로 좋아요. 딸기·과일과도 잘 맞아요.", src:"매장가 기록 9,990원"},
+  {id:"sparkling", cat:"drink", name:"커클랜드 시그니춰 탄산수 500ml x 35", zone:"음료", qty:1, price:18490, img:"./images/ks-sparkling.jpg",
+   tip:"무가당 탄산수. 술을 안 드시는 분과 운전자용으로 넉넉하게 준비해요.", src:"코스트코 온라인몰 18,490원"},
+  {id:"plates", cat:"supply", name:"종이접시 중형 120매 (20cm)", zone:"생활용품", qty:1, price:16990, img:"./images/paper-plates.jpg", optional:true,
+   tip:"선택 품목. 사무실에 접시가 있으면 빼도 돼요. 기본 총액에는 포함하지 않았어요.", src:"코스트코 온라인몰 16,990원"}
+];
+const SUPPLIES = ["일회용 와인잔 (또는 사무실 컵)","논알콜용 종이컵","앞접시 (종이접시)","음식별 전용 집게·서빙 스푼","와인오프너","칼·도마 (하이롤러·브리 자르기)","냅킨·물티슈","쓰레기봉투","아이스박스·보냉가방 (이동 시)"];
+
+const KEY = "costco-party-12-v1";
+const PEOPLE = 12;
+const won = n => n.toLocaleString("ko-KR") + "원";
+const defaultState = () => { const s = {}; ITEMS.forEach(it => s[it.id] = {qty: it.qty, on: !it.optional, done:false}); SUPPLIES.forEach((_,i)=> s["sup"+i] = false); return s; };
+let state = defaultState();
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) { const d = defaultState(); state = Object.assign(d, saved); } } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+let filter = "all";
+
+const grid = document.getElementById("grid");
+function renderCards(){
+  grid.innerHTML = "";
+  ITEMS.forEach(it => {
+    if (filter !== "all" && it.cat !== filter) return;
+    const st = state[it.id];
+    const cat = CATS.find(c => c.id === it.cat);
+    const el = document.createElement("article");
+    el.className = "card" + (st.on ? "" : " off") + (st.done ? " done" : "");
+    el.innerHTML = '<div class="thumb"><img src="' + it.img + '" alt="' + it.name + ' 제품 사진" loading="lazy"><span class="zone">' + it.zone + '</span>' + (it.optional ? '<span class="opt">선택</span>' : '') + '</div>'
+      + '<div class="body">'
+      + '<div><div class="name">' + it.name + '</div><div class="meta">' + cat.name + ' · 추천 ' + it.qty + '개</div></div>'
+      + '<div class="tip">' + it.tip + '</div>'
+      + '<div class="price"><span class="u">단가 ' + won(it.price) + '</span><span class="t">소계 ' + won(st.on ? it.price * st.qty : 0) + '</span></div>'
+      + '<div class="ctrl"><label class="check"><input type="checkbox" data-inc="' + it.id + '" ' + (st.on ? "checked" : "") + '> 담기</label>'
+      + '<div class="qty"><button type="button" data-dec="' + it.id + '" aria-label="수량 줄이기">−</button><span>' + st.qty + '</span><button type="button" data-plus="' + it.id + '" aria-label="수량 늘리기">+</button></div></div>'
+      + '<label class="check" style="font-size:13px;color:#6b7280"><input type="checkbox" data-done="' + it.id + '" ' + (st.done ? "checked" : "") + ' style="width:18px;height:18px"> 카트에 담음</label>'
+      + '<div class="src">' + it.src + '</div></div>';
+    grid.appendChild(el);
+  });
+}
+function totals(){
+  let total = 0, count = 0, done = 0; const byCat = {};
+  CATS.forEach(c => byCat[c.id] = 0);
+  ITEMS.forEach(it => { const st = state[it.id]; if (st.on && st.qty > 0) { const s = it.price * st.qty; total += s; byCat[it.cat] += s; count++; if (st.done) done++; } });
+  return {total, count, done, byCat};
+}
+function renderSummary(){
+  const t = totals();
+  document.getElementById("sumTotal").textContent = won(t.total);
+  document.getElementById("sumEach").textContent = won(Math.round(t.total / PEOPLE));
+  document.getElementById("sumCount").textContent = t.count + "개";
+  document.getElementById("sumDone").textContent = "카트에 담음 " + t.done + "개";
+  document.getElementById("liveTotal").textContent = won(t.total);
+  document.getElementById("liveEach").textContent = won(Math.round(t.total / PEOPLE));
+  const max = Math.max(1, ...Object.values(t.byCat));
+  document.getElementById("catSummary").innerHTML = CATS.map(c => '<div class="catrow"><span>' + c.name + '</span><div class="bar"><i style="width:' + (t.byCat[c.id]/max*100).toFixed(1) + '%;background:' + c.color + '"></i></div><span class="amt">' + won(t.byCat[c.id]) + '</span></div>').join("");
+}
+function renderChips(){
+  const chips = [{id:"all", name:"전체"}].concat(CATS);
+  document.getElementById("chips").innerHTML = chips.map(c => '<button type="button" class="chip ' + (filter===c.id?"on":"") + '" data-filter="' + c.id + '">' + c.name + '</button>').join("");
+}
+function renderTable(){
+  const tb = document.querySelector("#recTable tbody"); const tf = document.querySelector("#recTable tfoot");
+  let total = 0;
+  tb.innerHTML = ITEMS.filter(it => !it.optional).map(it => { const s = it.price*it.qty; total += s; return '<tr><td>' + CATS.find(c=>c.id===it.cat).name + '</td><td>' + it.name + '</td><td class="n">' + it.qty + '</td><td class="n">' + won(it.price) + '</td><td class="n">' + won(s) + '</td></tr>'; }).join("");
+  tf.innerHTML = '<tr><th colspan="4">합계 (12명)</th><th class="n">' + won(total) + '</th></tr><tr><th colspan="4">1인당</th><th class="n">' + won(Math.round(total/PEOPLE)) + '</th></tr>';
+  document.getElementById("noteTotal").textContent = won(total);
+  document.getElementById("noteEach").textContent = "약 " + won(Math.round(total/PEOPLE));
+}
+function renderSupplies(){
+  document.getElementById("supplyChecks").innerHTML = SUPPLIES.map((s,i) => '<label><input type="checkbox" data-sup="' + i + '" ' + (state["sup"+i] ? "checked" : "") + '> ' + s + '</label>').join("");
+}
+function renderAll(){ renderChips(); renderCards(); renderSummary(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.filter) { filter = b.dataset.filter; renderChips(); renderCards(); }
+  if (b.dataset.dec) { const s = state[b.dataset.dec]; s.qty = Math.max(0, s.qty - 1); save(); renderCards(); renderSummary(); }
+  if (b.dataset.plus) { const s = state[b.dataset.plus]; s.qty = Math.min(20, s.qty + 1); save(); renderCards(); renderSummary(); }
+  if (b.id === "resetBtn") { if (confirm("체크와 수량을 추천 구성으로 되돌릴까요?")) { state = defaultState(); save(); renderAll(); renderSupplies(); } }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.inc) { state[t.dataset.inc].on = t.checked; save(); renderCards(); renderSummary(); }
+  if (t.dataset.done) { state[t.dataset.done].done = t.checked; save(); renderCards(); renderSummary(); }
+  if (t.dataset.sup !== undefined) { state["sup"+t.dataset.sup] = t.checked; save(); }
+});
+renderTable(); renderSupplies(); renderAll();
+</script>
+</body>
+</html>
+
